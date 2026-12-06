@@ -195,3 +195,21 @@ export const CAMPOS: DefCampo[] = [
 ];
 
 export const CAMPO_POR_CLAVE = Object.fromEntries(CAMPOS.map((c) => [c.clave, c])) as Record<keyof Supuestos, DefCampo>;
+
+import type { Reglas } from '../engine/modelo/tipos';
+
+/** Reglas nuevas acordadas: título y explicación para la página "Supuestos y reglas". */
+export const REGLAS_INFO: { clave: keyof Reglas; titulo: string; texto: string; grupo: Grupo }[] = [
+  { clave: 'estacionalidad', grupo: 'socios', titulo: 'Estacionalidad', texto: 'Reparte las altas y las bajas de cada año según los factores mensuales. El total anual de altas no cambia; el mes de apertura (preventa) queda fuera.' },
+  { clave: 'confort', grupo: 'capacidad', titulo: 'Confort en hora punta', texto: 'Al acercarse al confort se frenan las altas; por encima, suben las bajas.' },
+  { clave: 'migracionFundadores', grupo: 'socios', titulo: 'Migración gradual de fundadores', texto: 'Los fundadores mantienen su cuota hasta llegar al umbral de socios; después pasan poco a poco a la cuota estándar como "veteranos".' },
+  { clave: 'matriculaPorNumeroAlta', grupo: 'precios', titulo: 'Matrícula por número de alta', texto: 'Desde la alta número N, todas las altas nuevas pagan matrícula (salvo en meses de campaña).' },
+  { clave: 'preciosIpc', grupo: 'precios', titulo: 'Subida de la cuota con IPC', texto: 'Una vez al año, en el mes de revisión, solo si el IPC acumulado da para subir al menos el escalón mínimo; precio a ,99.' },
+  { clave: 'gastosIpc', grupo: 'gastos', titulo: 'Gastos con IPC', texto: 'Los gastos suben con el IPC cada enero; el alquiler del tramo 2 se revisa por IPC cada año.' },
+  { clave: 'alquilerConIvaYRetencion', grupo: 'gastos', titulo: 'Alquiler con IVA y retención', texto: 'Al casero se le paga base + IVA − 19 % de retención; la retención se ingresa a Hacienda cada trimestre (modelo 115).' },
+  { clave: 'ivaTrimestral', grupo: 'fiscalidad', titulo: 'IVA trimestral (modelo 303)', texto: 'El IVA se liquida el mes siguiente a cada trimestre. La caja disponible descuenta lo devengado y aún no pagado.' },
+  { clave: 'isCorregido', grupo: 'fiscalidad', titulo: 'Impuesto de Sociedades por año natural', texto: 'Tipo reducido el primer ejercicio con beneficio y el siguiente; después el general. Compensación de pérdidas y pago en julio del año siguiente.' },
+  { clave: 'pagosFraccionados', grupo: 'fiscalidad', titulo: 'Pagos fraccionados del IS (modelo 202)', texto: 'Pagos a cuenta en abril, octubre y diciembre sobre la cuota del último ejercicio.' },
+  { clave: 'preaperturaAGasto', grupo: 'inversion', titulo: 'Preapertura como gasto del año 1', texto: 'El marketing de preapertura y la constitución van a la cuenta de resultados del mes de apertura.' },
+  { clave: 'funcionalSoloExternos', grupo: 'complementarios', titulo: 'Funcional: solo pagan los externos', texto: 'El funcional va incluido en el Premium; las plazas libres las ocupan externos que pagan la cuota de funcional.' },
+];

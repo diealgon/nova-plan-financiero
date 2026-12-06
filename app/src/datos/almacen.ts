@@ -81,6 +81,9 @@ export function crearAlmacen(archivoInicial: ArchivoNova, opciones: { autoguarda
     borrarVariante(id: string) {
       set({ archivo: borrarVariante(estado.archivo, id), escenarioActivo: estado.escenarioActivo === id ? 'presupuesto' : estado.escenarioActivo });
     },
+    cerrarAvisos() {
+      set({ avisos: [] }, false);
+    },
     reemplazar(archivo: ArchivoNova, extra: Partial<Estado> = {}) {
       cache = null;
       set({ archivo, escenarioActivo: 'presupuesto', ...extra });

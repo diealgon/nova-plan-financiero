@@ -1,35 +1,37 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Box, Card, Typography } from '@mui/material';
+import { Marco, PAGINAS, usePagina, type IdPagina } from './ui/Marco';
+import { SupuestosReglas } from './ui/paginas/SupuestosReglas';
+import { PlanMensual } from './ui/paginas/PlanMensual';
 
-function App() {
-  const [count, setCount] = useState(0)
+const PROXIMAMENTE: Partial<Record<IdPagina, string>> = {
+  indicadores: 'Todos los indicadores agrupados por bloques (actividad, cumplimiento, gastos, rentabilidad, liquidez, endeudamiento y expansión), con los esenciales destacados y sus semáforos.',
+  simulador: 'Sliders verticales por mes para las altas (o los socios) y el precio, y un slider global de gastos, con el resultado en vivo.',
+  proyeccion: 'Cuenta de resultados, tesorería e IVA mes a mes y por año (natural o de actividad).',
+  seguimiento: 'Real frente a Presupuesto y Previsión, con las desviaciones explicadas.',
+  tesoreria: 'Mesa de tesorería de hoy y cash flow previsional.',
+  deuda: 'Cuadro del préstamo, adelantos y simulador de amortización anticipada.',
+};
 
+function Proximamente({ id }: { id: IdPagina }) {
+  const p = PAGINAS.find((x) => x.id === id)!;
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Box sx={{ maxWidth: 760, mx: 'auto' }}>
+      <Typography variant="overline">Llega en la {p.version}</Typography>
+      <Typography variant="h1" sx={{ mb: 2 }}>{p.titulo}</Typography>
+      <Card sx={{ p: 3 }}>
+        <Typography sx={{ color: 'text.secondary' }}>{PROXIMAMENTE[id]}</Typography>
+      </Card>
+    </Box>
+  );
 }
 
-export default App
+export default function App() {
+  const [pagina, ir] = usePagina();
+  return (
+    <Marco activa={pagina} ir={ir}>
+      {pagina === 'supuestos' && <SupuestosReglas />}
+      {pagina === 'plan-mensual' && <PlanMensual />}
+      {pagina !== 'supuestos' && pagina !== 'plan-mensual' && <Proximamente id={pagina} />}
+    </Marco>
+  );
+}

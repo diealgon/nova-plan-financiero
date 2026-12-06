@@ -171,9 +171,16 @@ export function cambiar(a: ArchivoNova, escenarioId: string, campo: string, valo
   } else {
     const i = a.variantes.findIndex((v) => v.id === escenarioId);
     if (i < 0) throw new ErrorArchivo(`No existe la variante "${escenarioId}".`);
-    anterior = leer(escenario(a, escenarioId), ruta);
+    const efectivo = escenario(a, escenarioId);
+    anterior = leer(efectivo, ruta);
     const variantes = [...a.variantes];
-    variantes[i] = escribir(variantes[i], ruta, valor);
+    let v = variantes[i];
+    // Un mes del plan: la variante guarda la serie completa (copiada del escenario efectivo)
+    if (ruta[0] === 'plan' && ruta.length >= 3 && v.plan?.[ruta[1] as keyof PlanMensual] === undefined) {
+      const serie = (efectivo.plan as unknown as Record<string, unknown>)[ruta[1]];
+      v = escribir(v, ['plan', ruta[1]], Array.isArray(serie) ? [...serie] : []);
+    }
+    variantes[i] = escribir(v, ruta, valor);
     nuevo = { ...a, variantes };
   }
   if (Object.is(anterior, valor)) return a;

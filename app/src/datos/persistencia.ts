@@ -123,8 +123,20 @@ export async function guardar(a: ArchivoNova, manejador: Manejador, nombre = 'no
     await out.close();
     return h;
   }
+  if (enMarcoProtegido()) {
+    throw new Error('En la versión publicada en Claude no se pueden descargar ficheros. Tus cambios quedan guardados en este navegador; para guardar nova.json, usa la app local (index.html).');
+  }
   descargar(blob, nombre);
   return null;
+}
+
+/** La app está dentro de un marco (p. ej. publicada como artifact), donde las descargas están bloqueadas. */
+export function enMarcoProtegido(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.self !== window.top;
+  } catch {
+    return true;
+  }
 }
 
 export function descargar(blob: Blob, nombre: string): void {

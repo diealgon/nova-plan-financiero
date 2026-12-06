@@ -100,6 +100,14 @@ describe('Historial y variantes', () => {
     expect(escenario(a).supuestos.aperturaMes).toBe(3);
     expect(a.variantes.find((v) => v.id === 'apertura-en-junio')!.supuestos).toEqual({ aperturaMes: 6 });
   });
+  it('cambiar un mes del plan en una variante guarda la serie completa', () => {
+    const a = cambiar(archivo, 'pesimista', 'plan.altas.14', 3, 'Plan mensual');
+    const altas = escenario(a, 'pesimista').plan.altas;
+    expect(altas.length).toBe(121);
+    expect(altas[14]).toBe(3);
+    expect(altas[13]).toBe(archivo.presupuesto.plan.altas[13]);
+    expect(escenario(a).plan.altas[14]).toBe(archivo.presupuesto.plan.altas[14]);
+  });
   it('notas y estado de cada supuesto, con historial', () => {
     const a = cambiarMeta(archivo, 'tipoInteres', { estado: 'confirmado', nota: 'Confirmado por el banco' }, 'Víctor');
     expect(a.metaSupuestos.tipoInteres).toMatchObject({ estado: 'confirmado', nota: 'Confirmado por el banco' });
