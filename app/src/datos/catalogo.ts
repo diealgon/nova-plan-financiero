@@ -200,6 +200,7 @@ import type { Reglas } from '../engine/modelo/tipos';
 
 /** Reglas nuevas acordadas: título y explicación para la página "Supuestos y reglas". */
 export const REGLAS_INFO: { clave: keyof Reglas; titulo: string; texto: string; grupo: Grupo }[] = [
+  { clave: 'personasEnteras', grupo: 'socios', titulo: 'Personas enteras', texto: 'Altas, bajas y socios son personas: se redondean a enteros. El reparto conserva las altas de cada año y las bajas fraccionarias se acumulan al mes siguiente.' },
   { clave: 'estacionalidad', grupo: 'socios', titulo: 'Estacionalidad', texto: 'Reparte las altas y las bajas de cada año según los factores mensuales. El total anual de altas no cambia; el mes de apertura (preventa) queda fuera.' },
   { clave: 'confort', grupo: 'capacidad', titulo: 'Confort en hora punta', texto: 'Al acercarse al confort se frenan las altas; por encima, suben las bajas.' },
   { clave: 'migracionFundadores', grupo: 'socios', titulo: 'Migración gradual de fundadores', texto: 'Los fundadores mantienen su cuota hasta llegar al umbral de socios; después pasan poco a poco a la cuota estándar como "veteranos".' },

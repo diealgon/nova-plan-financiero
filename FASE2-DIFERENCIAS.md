@@ -18,7 +18,8 @@
 | 9. + isCorregido | 119 | 139.783 | 105.910 | 64.459 | 4392 | 69.463 | 52.339 | ago-33 | ago-29 | ago-33 |
 | 10. + pagosFraccionados | 119 | 139.783 | 105.910 | 64.459 | 6527 | 67.329 | 52.339 | ago-33 | ago-29 | ago-33 |
 | 11. + preaperturaAGasto | 119 | 139.783 | 105.496 | 64.046 | 6465 | 67.391 | 52.339 | ago-33 | ago-29 | ago-33 |
-| 12. + funcionalSoloExternos | 119 | 139.783 | 105.496 | 64.046 | 6465 | 67.391 | 52.339 | ago-33 | ago-29 | ago-33 |
+| 12. + personasEnteras | 119 | 140.905 | 106.618 | 65.198 | 6621 | 68.187 | 52.143 | ago-33 | ago-29 | ago-33 |
+| 13. + funcionalSoloExternos | 119 | 140.905 | 106.618 | 65.198 | 6621 | 68.187 | 52.143 | ago-33 | ago-29 | ago-33 |
 
 ## Qué hace cada paso
 
@@ -33,4 +34,5 @@
 9. **isCorregido** — IS por año natural: 15 % el primer ejercicio con beneficio y el siguiente, 25 % después; pago el 25 de julio del año siguiente. Δ caja mes 36: **817 €**; Δ BAI 3 años: **0 €**.
 10. **pagosFraccionados** — Pagos fraccionados del IS (modelo 202) en abril, octubre y diciembre. Δ caja mes 36: **-2134 €**; Δ BAI 3 años: **0 €**.
 11. **preaperturaAGasto** — Marketing de preapertura y constitución como gasto del mes 1 (antes no aparecían en resultados). Δ caja mes 36: **62 €**; Δ BAI 3 años: **-413 €**.
-12. **funcionalSoloExternos** — Funcional: solo pagan los externos (módulo de entrenador apagado: sin efecto). Δ caja mes 36: **0 €**; Δ BAI 3 años: **0 €**.
+12. **personasEnteras** — Altas, bajas y socios en personas enteras (el reparto conserva las altas de cada año). Δ caja mes 36: **796 €**; Δ BAI 3 años: **1152 €**.
+13. **funcionalSoloExternos** — Funcional: solo pagan los externos (módulo de entrenador apagado: sin efecto). Δ caja mes 36: **0 €**; Δ BAI 3 años: **0 €**.

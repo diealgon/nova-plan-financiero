@@ -100,18 +100,19 @@ export interface Reglas {
   pagosFraccionados: boolean;
   preaperturaAGasto: boolean;
   funcionalSoloExternos: boolean;
+  personasEnteras: boolean; // altas, bajas, migraciones y socios en personas enteras
 }
 
 export const REGLAS_EXCEL: Reglas = {
   estacionalidad: false, confort: false, migracionFundadores: false, matriculaPorNumeroAlta: false,
   preciosIpc: false, gastosIpc: false, alquilerConIvaYRetencion: false, ivaTrimestral: false,
-  isCorregido: false, pagosFraccionados: false, preaperturaAGasto: false, funcionalSoloExternos: false,
+  isCorregido: false, pagosFraccionados: false, preaperturaAGasto: false, funcionalSoloExternos: false, personasEnteras: false,
 };
 
 export const REGLAS_ACORDADAS: Reglas = {
   estacionalidad: true, confort: true, migracionFundadores: true, matriculaPorNumeroAlta: true,
   preciosIpc: true, gastosIpc: true, alquilerConIvaYRetencion: true, ivaTrimestral: true,
-  isCorregido: true, pagosFraccionados: true, preaperturaAGasto: true, funcionalSoloExternos: true,
+  isCorregido: true, pagosFraccionados: true, preaperturaAGasto: true, funcionalSoloExternos: true, personasEnteras: true,
 };
 
 /** Datos mes a mes. Índice = mes de actividad (0 = preapertura). Huecos = sin ajuste. */

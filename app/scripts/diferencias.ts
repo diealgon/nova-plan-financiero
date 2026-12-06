@@ -23,6 +23,7 @@ const PASOS: [keyof Reglas, string][] = [
   ['isCorregido', 'IS por año natural: 15 % el primer ejercicio con beneficio y el siguiente, 25 % después; pago el 25 de julio del año siguiente.'],
   ['pagosFraccionados', 'Pagos fraccionados del IS (modelo 202) en abril, octubre y diciembre.'],
   ['preaperturaAGasto', 'Marketing de preapertura y constitución como gasto del mes 1 (antes no aparecían en resultados).'],
+  ['personasEnteras', 'Altas, bajas y socios en personas enteras (el reparto conserva las altas de cada año).'],
   ['funcionalSoloExternos', 'Funcional: solo pagan los externos (módulo de entrenador apagado: sin efecto).'],
 ];
 

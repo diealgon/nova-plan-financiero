@@ -177,7 +177,7 @@ export function Simulador() {
       const arr = [...s[clave]];
       meses.forEach((m) => {
         const vecinos = [m - 1, m, m + 1].filter((x) => x >= 1 && x <= H).map(val);
-        arr[m] = Math.round((sum(vecinos) / vecinos.length) * (fila === 'precio' ? 100 : 10)) / (fila === 'precio' ? 100 : 10);
+        arr[m] = fila === 'precio' ? Math.round((sum(vecinos) / vecinos.length) * 100) / 100 : Math.round(sum(vecinos) / vecinos.length);
       });
       return { ...s, [clave]: arr };
     });
@@ -308,8 +308,8 @@ export function Simulador() {
             <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${meses.length}, minmax(52px, 1fr))`, gap: 0.5, minWidth: meses.length * 56 }}>
               {meses.map((m) => (
                 <ColumnaSlider key={`c-${modo}-${m}`} id={`slider-clientes-${m}`} etiqueta={MESES[R.fechas[m].mes - 1]} sub={`mes ${m}`}
-                  valor={valorClientes(m)} base={baseClientes(m)} min={0} max={m === 1 && modo === 'altas' ? Math.max(maxClientes, Math.ceil(baseClientes(1) * 1.5)) : maxClientes} paso={modo === 'altas' ? 0.5 : 1}
-                  formato={(v) => num(v, modo === 'altas' && !Number.isInteger(v) ? 1 : 0)} cambiado={sim[claveClientes][m] != null}
+                  valor={valorClientes(m)} base={baseClientes(m)} min={0} max={m === 1 && modo === 'altas' ? Math.max(maxClientes, Math.ceil(baseClientes(1) * 1.5)) : maxClientes} paso={1}
+                  formato={(v) => num(v, 0)} cambiado={sim[claveClientes][m] != null}
                   seleccionado={sel?.fila === 'clientes' && sel.m === m} alSeleccionar={() => setSel({ fila: 'clientes', m })}
                   alCambiar={(v) => fijar(claveClientes, m, v)} />
               ))}

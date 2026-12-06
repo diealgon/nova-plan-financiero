@@ -83,6 +83,37 @@ function aplicarEstacionalidad(altas: number[], fechas: FechaMes[], factores: nu
   return out;
 }
 
+/** Redondea cada año de actividad a enteros conservando el total del año (mayor resto). */
+function enterosPorAno(xs: number[], H: number): number[] {
+  const out = [...xs];
+  for (let inicio = 1; inicio <= H; inicio += 12) {
+    const meses: number[] = [];
+    for (let m = inicio; m < inicio + 12 && m <= H; m++) meses.push(m);
+    const total = Math.round(sum(meses.map((m) => xs[m])));
+    const base = meses.map((m) => Math.floor(xs[m] + 1e-9));
+    let resto = total - sum(base);
+    const orden = meses.map((m, i) => ({ i, f: xs[m] - base[i] })).sort((a, b) => b.f - a.f);
+    for (const o of orden) {
+      if (resto <= 0) break;
+      base[o.i] += 1;
+      resto -= 1;
+    }
+    meses.forEach((m, i) => (out[m] = base[i]));
+  }
+  return out;
+}
+
+/** Convierte flujos fraccionarios en personas enteras arrastrando el resto de un mes al siguiente. */
+function acumulador() {
+  let resto = 0;
+  return (x: number, maximo = Infinity) => {
+    resto += x;
+    const n = Math.min(maximo, Math.max(0, Math.floor(resto + 1e-9)));
+    resto -= n;
+    return n;
+  };
+}
+
 const get = <T,>(arr: (T | null | undefined)[] | undefined, m: number): T | null | undefined => arr?.[m];
 
 export function calcular(p: Proyecto): Resultado {
@@ -124,7 +155,8 @@ export function calcular(p: Proyecto): Resultado {
   // ---------- Capacidad
   const capTotal = ((s.franjasLaborable * 5 + s.franjasFinde * 2) * s.aforoFranja) / s.visitasSocioSemana;
   const capPunta = (s.franjasPuntaLaborable * 5 * s.aforoFranja) / (s.visitasSocioSemana * s.pctVisitasPunta);
-  const capacidad = s.capacidadMaximaManual ?? Math.min(capTotal, capPunta);
+  const capacidadCalc = s.capacidadMaximaManual ?? Math.min(capTotal, capPunta);
+  const capacidad = R.personasEnteras ? Math.floor(capacidadCalc) : capacidadCalc;
   const confortSocios = s.confortPunta * capPunta;
 
   // ---------- Altas previstas (factor + estacionalidad)
@@ -133,6 +165,13 @@ export function calcular(p: Proyecto): Resultado {
   plan.altasFijas?.forEach((v, m) => {
     if (v != null && m >= 1 && m <= H) altasPrev[m] = v;
   });
+  if (R.personasEnteras) altasPrev = enterosPorAno(altasPrev, H);
+  const entero = R.personasEnteras;
+  const accFreno = acumulador();
+  const accBajasF = acumulador();
+  const accBajasV = acumulador();
+  const accBajasE = acumulador();
+  const accMigr = acumulador();
 
   // ---------- Supuestos calculados del entrenador
   const horasFuncional = s.clasesFuncionalDia * s.diasFuncional;
@@ -187,7 +226,7 @@ export function calcular(p: Proyecto): Resultado {
       const inicio = s.inicioFrenoAltas * confortSocios;
       freno = sociosPrev <= inicio ? 1 : sociosPrev >= confortSocios ? 0 : (confortSocios - sociosPrev) / (confortSocios - inicio);
       if (m === 1) freno = 1; // la preventa no se frena
-      altas *= freno;
+      altas = entero ? accFreno(altas * freno) : altas * freno;
     }
     S.frenoConfort[m] = freno;
     S.altas[m] = altas;
@@ -202,19 +241,22 @@ export function calcular(p: Proyecto): Resultado {
     if (R.migracionFundadores && !migracionIniciada) {
       migracionIniciada = s.migracionMesFijo != null ? m >= s.migracionMesFijo : sociosPrev >= s.migracionUmbralSocios;
     }
-    const fundTrasBajas = S.fundadores[q] * (1 - tasa(s.bajasFundadores));
-    const migrados = R.migracionFundadores && migracionIniciada ? fundTrasBajas * s.migracionRitmo : 0;
+    const bajasF = entero ? accBajasF(S.fundadores[q] * tasa(s.bajasFundadores), S.fundadores[q]) : S.fundadores[q] * tasa(s.bajasFundadores);
+    const fundTrasBajas = S.fundadores[q] - bajasF;
+    const migrRaw = R.migracionFundadores && migracionIniciada ? fundTrasBajas * s.migracionRitmo : 0;
+    const migrados = entero ? accMigr(migrRaw, fundTrasBajas) : migrRaw;
     S.migrados[m] = migrados;
     S.fundadores[m] = fundTrasBajas - migrados + S.altasFundadores[m];
-    S.veteranos[m] = S.veteranos[q] * (1 - tasa(s.bajasVeteranos)) + migrados;
+    const bajasV = entero ? accBajasV(S.veteranos[q] * tasa(s.bajasVeteranos), S.veteranos[q]) : S.veteranos[q] * tasa(s.bajasVeteranos);
+    S.veteranos[m] = S.veteranos[q] - bajasV + migrados;
     S.capacidad[m] = capacidad;
     S.capacidadPunta[m] = capPunta;
     S.estandar[m] = Math.min(
       capacidad - S.fundadores[m] - S.veteranos[m],
-      S.estandar[q] * (1 - tasa(s.bajasEstandar)) + S.altasEstandar[m],
+      S.estandar[q] - (entero ? accBajasE(S.estandar[q] * tasa(s.bajasEstandar), S.estandar[q]) : S.estandar[q] * tasa(s.bajasEstandar)) + S.altasEstandar[m],
     );
     const objetivo = get(plan.sociosObjetivo, m);
-    if (objetivo != null) S.estandar[m] = Math.max(0, objetivo - S.fundadores[m] - S.veteranos[m]);
+    if (objetivo != null) S.estandar[m] = Math.max(0, (entero ? Math.round(objetivo) : objetivo) - S.fundadores[m] - S.veteranos[m]);
     S.socios[m] = S.fundadores[m] + S.veteranos[m] + S.estandar[m];
     S.bajas[m] = Math.max(0, sociosPrev + altas - S.socios[m]);
     S.ocupacion[m] = capacidad === 0 ? 0 : S.socios[m] / capacidad;

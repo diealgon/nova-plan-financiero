@@ -34,6 +34,25 @@ describe('Identidades contables', () => {
   });
 });
 
+describe('Personas enteras', () => {
+  it('altas, bajas, migrados y socios son números enteros', () => {
+    for (let m = 1; m <= H; m++) {
+      for (const k of ['altas', 'bajas', 'migrados', 'fundadores', 'veteranos', 'estandar', 'socios'] as const) {
+        expect(Number.isInteger(Math.round(S[k][m] * 1e6) / 1e6), `${k}[${m}] = ${S[k][m]}`).toBe(true);
+      }
+    }
+  });
+  it('el redondeo conserva las altas de cada año', () => {
+    const p = base();
+    const sinRedondeo = calcular({ ...p, reglas: { ...p.reglas, personasEnteras: false, confort: false } }).s;
+    const con = calcular({ ...p, reglas: { ...p.reglas, confort: false } }).s;
+    for (let y = 0; y < 10; y++) {
+      const ms = Array.from({ length: 12 }, (_, i) => y * 12 + 1 + i);
+      expect(sum(ms.map((m) => con.altas[m]))).toBe(Math.round(sum(ms.map((m) => sinRedondeo.altas[m]))));
+    }
+  });
+});
+
 describe('Calendario y estacionalidad', () => {
   it('el mes 1 es la apertura (marzo de 2027)', () => {
     expect(r.fechas[1]).toEqual({ anio: 2027, mes: 3 });

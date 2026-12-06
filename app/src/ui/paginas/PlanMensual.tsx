@@ -26,9 +26,9 @@ function TablaAno({ meses }: { meses: number[] }) {
 
   const filas: Fila[] = [
     { tipo: 'editable', clave: 'altas', titulo: 'Altas previstas', ayuda: 'Altas brutas del plan, antes del factor de altas, la estacionalidad y el confort.', unidad: 'num' },
-    { tipo: 'calculo', titulo: 'Altas tras estacionalidad', ayuda: 'Las altas del año repartidas según los factores mensuales.', valor: (m) => S.altasPlan[m], formato: (v) => num(v, 1), total: 'suma' },
-    { tipo: 'calculo', titulo: 'Altas efectivas', ayuda: 'Tras el freno por confort.', valor: (m) => S.altas[m], formato: (v) => num(v, 1), total: 'suma' },
-    { tipo: 'calculo', titulo: 'Bajas', ayuda: 'Según el % de bajas de cada tipo de socio y la estacionalidad.', valor: (m) => S.bajas[m], formato: (v) => num(v, 1), total: 'suma' },
+    { tipo: 'calculo', titulo: 'Altas tras estacionalidad', ayuda: 'Las altas del año repartidas según los factores mensuales.', valor: (m) => S.altasPlan[m], formato: (v) => num(v, 0), total: 'suma' },
+    { tipo: 'calculo', titulo: 'Altas efectivas', ayuda: 'Tras el freno por confort.', valor: (m) => S.altas[m], formato: (v) => num(v, 0), total: 'suma' },
+    { tipo: 'calculo', titulo: 'Bajas', ayuda: 'Según el % de bajas de cada tipo de socio y la estacionalidad.', valor: (m) => S.bajas[m], formato: (v) => num(v, 0), total: 'suma' },
     { tipo: 'calculo', titulo: 'Socios activos', ayuda: 'A final de mes.', valor: (m) => S.socios[m], formato: (v) => num(v, 0), total: 'fin' },
     { tipo: 'calculo', titulo: 'Cuota estándar', ayuda: 'Con IVA. Sube en el mes de revisión si el IPC acumulado lo permite.', valor: (m) => S.cuotaEstandar[m], formato: (v) => num(v, 2), total: 'fin' },
     { tipo: 'check', clave: 'sinMatricula', titulo: 'Campaña sin matrícula', ayuda: 'Marca los meses en que no se cobra matrícula.' },

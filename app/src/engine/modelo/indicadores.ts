@@ -209,7 +209,7 @@ export function calcularTodo(p: Proyecto) {
     supuestos: { ...p.supuestos, adelantoImporte: 0, pctDevolucionAAmortizar: 0 },
     plan: { ...p.plan, adelantoExtra: undefined },
   });
-  return { r, ind: calcularIndicadores(r, p.supuestos, sinAd) };
+  return { r, ind: calcularIndicadores(r, p.supuestos, sinAd), sinAdelantos: sinAd };
 }
 
 // ---------------- Agrupación anual
