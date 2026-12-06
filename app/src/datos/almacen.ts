@@ -30,7 +30,7 @@ export function crearAlmacen(archivoInicial: ArchivoNova, opciones: { autoguarda
   };
   const oyentes = new Set<() => void>();
   let temporizador: ReturnType<typeof setTimeout> | undefined;
-  let cache: { archivo: ArchivoNova; escenario: string; valor: ReturnType<typeof calcularTodo> } | null = null;
+  let cache: { archivo: ArchivoNova; porEscenario: Map<string, ReturnType<typeof calcularTodo>> } | null = null;
 
   const emitir = () => oyentes.forEach((f) => f());
   const set = (parcial: Partial<Estado>, sucio = true) => {
@@ -51,14 +51,18 @@ export function crearAlmacen(archivoInicial: ArchivoNova, opciones: { autoguarda
 
     /** Cálculo del escenario activo (se recalcula solo si cambia el proyecto o el escenario). */
     calculo() {
-      if (!cache || cache.archivo !== estado.archivo || cache.escenario !== estado.escenarioActivo) {
-        cache = {
-          archivo: estado.archivo,
-          escenario: estado.escenarioActivo,
-          valor: calcularTodo(escenario(estado.archivo, estado.escenarioActivo)),
-        };
+      return this.calculoDe(estado.escenarioActivo);
+    },
+
+    /** Cálculo de cualquier escenario (p. ej. el Presupuesto como referencia de los objetivos). */
+    calculoDe(id: string) {
+      if (!cache || cache.archivo !== estado.archivo) cache = { archivo: estado.archivo, porEscenario: new Map() };
+      let v = cache.porEscenario.get(id);
+      if (!v) {
+        v = calcularTodo(escenario(estado.archivo, id));
+        cache.porEscenario.set(id, v);
       }
-      return cache.valor;
+      return v;
     },
 
     seleccionarEscenario(id: string) {

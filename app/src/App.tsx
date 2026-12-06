@@ -2,6 +2,8 @@ import { Box, Card, Typography } from '@mui/material';
 import { Marco, PAGINAS, usePagina, type IdPagina } from './ui/Marco';
 import { SupuestosReglas } from './ui/paginas/SupuestosReglas';
 import { PlanMensual } from './ui/paginas/PlanMensual';
+import { Proyeccion } from './ui/paginas/Proyeccion';
+import { Indicadores } from './ui/paginas/Indicadores';
 
 const PROXIMAMENTE: Partial<Record<IdPagina, string>> = {
   indicadores: 'Todos los indicadores agrupados por bloques (actividad, cumplimiento, gastos, rentabilidad, liquidez, endeudamiento y expansión), con los esenciales destacados y sus semáforos.',
@@ -31,7 +33,9 @@ export default function App() {
     <Marco activa={pagina} ir={ir}>
       {pagina === 'supuestos' && <SupuestosReglas />}
       {pagina === 'plan-mensual' && <PlanMensual />}
-      {pagina !== 'supuestos' && pagina !== 'plan-mensual' && <Proximamente id={pagina} />}
+      {pagina === 'proyeccion' && <Proyeccion />}
+      {pagina === 'indicadores' && <Indicadores />}
+      {!['supuestos', 'plan-mensual', 'proyeccion', 'indicadores'].includes(pagina) && <Proximamente id={pagina} />}
     </Marco>
   );
 }

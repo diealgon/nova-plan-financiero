@@ -33,11 +33,11 @@ interface DefPagina {
 }
 
 export const PAGINAS: DefPagina[] = [
-  { id: 'indicadores', titulo: 'Indicadores', icono: <SpeedIcon />, disponible: false, version: 'fase 5' },
+  { id: 'indicadores', titulo: 'Indicadores', icono: <SpeedIcon />, disponible: true },
   { id: 'simulador', titulo: 'Simulador', icono: <TuneIcon />, disponible: false, version: 'fase 6' },
   { id: 'supuestos', titulo: 'Supuestos y reglas', icono: <RuleIcon />, disponible: true },
   { id: 'plan-mensual', titulo: 'Plan mensual', icono: <CalendarMonthIcon />, disponible: true },
-  { id: 'proyeccion', titulo: 'Proyección', icono: <TableChartIcon />, disponible: false, version: 'fase 5' },
+  { id: 'proyeccion', titulo: 'Proyección', icono: <TableChartIcon />, disponible: true },
   { id: 'seguimiento', titulo: 'Seguimiento', icono: <CompareArrowsIcon />, disponible: false, version: 'v2' },
   { id: 'tesoreria', titulo: 'Tesorería', icono: <AccountBalanceWalletIcon />, disponible: false, version: 'v2' },
   { id: 'deuda', titulo: 'Deuda', icono: <AccountBalanceIcon />, disponible: false, version: 'v2' },
@@ -47,7 +47,7 @@ const ANCHO = 248;
 
 function leerHash(): IdPagina {
   const h = (typeof location !== 'undefined' ? location.hash.slice(1) : '') as IdPagina;
-  return PAGINAS.some((p) => p.id === h) ? h : 'supuestos';
+  return PAGINAS.some((p) => p.id === h) ? h : 'indicadores';
 }
 
 export function usePagina(): [IdPagina, (p: IdPagina) => void] {
