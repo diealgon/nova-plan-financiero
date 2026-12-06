@@ -34,7 +34,7 @@ interface DefPagina {
 
 export const PAGINAS: DefPagina[] = [
   { id: 'indicadores', titulo: 'Indicadores', icono: <SpeedIcon />, disponible: true },
-  { id: 'simulador', titulo: 'Simulador', icono: <TuneIcon />, disponible: false, version: 'fase 6' },
+  { id: 'simulador', titulo: 'Simulador', icono: <TuneIcon />, disponible: true },
   { id: 'supuestos', titulo: 'Supuestos y reglas', icono: <RuleIcon />, disponible: true },
   { id: 'plan-mensual', titulo: 'Plan mensual', icono: <CalendarMonthIcon />, disponible: true },
   { id: 'proyeccion', titulo: 'Proyección', icono: <TableChartIcon />, disponible: true },

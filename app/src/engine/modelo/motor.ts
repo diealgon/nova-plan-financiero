@@ -130,6 +130,9 @@ export function calcular(p: Proyecto): Resultado {
   // ---------- Altas previstas (factor + estacionalidad)
   let altasPrev = Array.from({ length: H + 1 }, (_, m) => (m === 0 ? 0 : (plan.altas[m] ?? 0) * s.factorAltas));
   if (R.estacionalidad) altasPrev = aplicarEstacionalidad(altasPrev, fechas, s.estacionalidadAltas, H);
+  plan.altasFijas?.forEach((v, m) => {
+    if (v != null && m >= 1 && m <= H) altasPrev[m] = v;
+  });
 
   // ---------- Supuestos calculados del entrenador
   const horasFuncional = s.clasesFuncionalDia * s.diasFuncional;

@@ -1,6 +1,6 @@
 # NOVA Fitness · Plan financiero — Plan de implementación v1
 
-> **Estado:** aprobado el 6/12/2026. ✅ Fase 1 (paridad con el Excel) · ✅ Fase 2 (motor ampliado + indicadores; ver [FASE2-DIFERENCIAS.md](FASE2-DIFERENCIAS.md)) · ✅ Fase 3 (datos; ver [docs/nova-json.md](docs/nova-json.md)) · ✅ Fase 4 (interfaz base: Supuestos y reglas, Plan mensual, Estacionalidad) · ✅ Fase 5 (Proyección e Indicadores) · ⏳ Fase 6.
+> **Estado:** aprobado el 6/12/2026. ✅ Fase 1 (paridad con el Excel) · ✅ Fase 2 (motor ampliado + indicadores; ver [FASE2-DIFERENCIAS.md](FASE2-DIFERENCIAS.md)) · ✅ Fase 3 (datos; ver [docs/nova-json.md](docs/nova-json.md)) · ✅ Fase 4 (interfaz base: Supuestos y reglas, Plan mensual, Estacionalidad) · ✅ Fase 5 (Proyección e Indicadores) · ✅ Fase 6 (Simulador) · ⏳ Fase 7.
 > Enlace de la app publicada: https://claude.ai/artifact/Ux4VC7xZYCHYoW7yA3qju3 (privado).
 > Decisiones: informe PDF → v2; repositorio privado en GitHub (diealgon/nova-plan-financiero).
 > La especificación está en [PREGUNTAS.md](PREGUNTAS.md) (Parte 1).

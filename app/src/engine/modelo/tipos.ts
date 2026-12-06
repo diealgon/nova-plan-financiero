@@ -117,6 +117,7 @@ export const REGLAS_ACORDADAS: Reglas = {
 /** Datos mes a mes. Índice = mes de actividad (0 = preapertura). Huecos = sin ajuste. */
 export interface PlanMensual {
   altas: number[]; // altas brutas previstas (antes de factor, estacionalidad y confort)
+  altasFijas?: (number | null)[]; // simulador (modo altas): altas del mes fijadas a mano, sin factor ni estacionalidad
   sociosObjetivo?: (number | null)[]; // modo "socios" del simulador: fija el total del mes
   precioEstandar?: (number | null)[]; // cuota estándar (IVA incl.) fijada a mano ese mes
   sinMatricula?: boolean[]; // campañas

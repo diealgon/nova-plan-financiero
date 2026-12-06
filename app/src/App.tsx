@@ -4,6 +4,7 @@ import { SupuestosReglas } from './ui/paginas/SupuestosReglas';
 import { PlanMensual } from './ui/paginas/PlanMensual';
 import { Proyeccion } from './ui/paginas/Proyeccion';
 import { Indicadores } from './ui/paginas/Indicadores';
+import { Simulador } from './ui/paginas/Simulador';
 
 const PROXIMAMENTE: Partial<Record<IdPagina, string>> = {
   indicadores: 'Todos los indicadores agrupados por bloques (actividad, cumplimiento, gastos, rentabilidad, liquidez, endeudamiento y expansión), con los esenciales destacados y sus semáforos.',
@@ -35,7 +36,8 @@ export default function App() {
       {pagina === 'plan-mensual' && <PlanMensual />}
       {pagina === 'proyeccion' && <Proyeccion />}
       {pagina === 'indicadores' && <Indicadores />}
-      {!['supuestos', 'plan-mensual', 'proyeccion', 'indicadores'].includes(pagina) && <Proximamente id={pagina} />}
+      {pagina === 'simulador' && <Simulador />}
+      {!['supuestos', 'plan-mensual', 'proyeccion', 'indicadores', 'simulador'].includes(pagina) && <Proximamente id={pagina} />}
     </Marco>
   );
 }

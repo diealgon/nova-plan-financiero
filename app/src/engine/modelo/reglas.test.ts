@@ -109,6 +109,14 @@ describe('Módulos y simulador', () => {
     const g = calcular(p).s;
     expect(g.gLuzAgua[20]).toBeCloseTo(S.gLuzAgua[20] * 1.1, 9);
   });
+  it('simulador: altas fijadas a mano en un mes (sin estacionalidad)', () => {
+    const p = base();
+    p.plan.altasFijas = [];
+    p.plan.altasFijas[20] = 12;
+    const s2 = calcular(p).s;
+    expect(s2.altasPlan[20]).toBe(12);
+    expect(s2.altasPlan[21]).toBeCloseTo(S.altasPlan[21], 9);
+  });
   it('modo socios: fija el total del mes', () => {
     const p = base();
     p.plan.sociosObjetivo = [];
