@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from 'react';
 import {
   Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Divider, IconButton, ListItemIcon,
-  Menu, MenuItem, Select, Snackbar, TextField, Tooltip, Typography,
+  ListItemText, Menu, MenuItem, Select, Snackbar, TextField, Tooltip, Typography,
 } from '@mui/material';
 import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import SaveIcon from '@mui/icons-material/Save';
@@ -11,6 +11,14 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import TableViewIcon from '@mui/icons-material/TableView';
+import WebIcon from '@mui/icons-material/Web';
+import DataObjectIcon from '@mui/icons-material/DataObject';
+import { ofrecerFichero } from '../datos/descargas';
+import { htmlConDatos } from '../datos/appConDatos';
+import { serializar } from '../datos/archivo';
+
+const hoy = () => new Date().toISOString().slice(0, 10);
 import { useAlmacen } from './estado';
 import { C } from './tema';
 
@@ -20,6 +28,7 @@ export function BarraSuperior({ menu }: { menu?: ReactNode }) {
   const { al, estado } = useAlmacen();
   const { archivo, escenarioActivo } = estado;
   const [ancla, setAncla] = useState<HTMLElement | null>(null);
+  const [anclaExportar, setAnclaExportar] = useState<HTMLElement | null>(null);
   const [dialogo, setDialogo] = useState<Dialogo>(null);
   const [mensaje, setMensaje] = useState<{ texto: string; tipo: 'success' | 'error' | 'info' } | null>(null);
   const variante = archivo.variantes.find((v) => v.id === escenarioActivo);
@@ -106,13 +115,26 @@ export function BarraSuperior({ menu }: { menu?: ReactNode }) {
         <Button startIcon={<SaveIcon />} variant="contained" onClick={() => accion(() => al.guardar(), 'Proyecto guardado')}>
           Guardar
         </Button>
-        <Tooltip title="Exportar a Excel llega en la fase 7">
-          <span>
-            <Button startIcon={<FileDownloadIcon />} color="inherit" disabled>
-              Excel
-            </Button>
-          </span>
-        </Tooltip>
+        <Button startIcon={<FileDownloadIcon />} color="inherit" onClick={(e) => setAnclaExportar(e.currentTarget)} aria-haspopup="menu">
+          Exportar
+        </Button>
+        <Menu anchorEl={anclaExportar} open={!!anclaExportar} onClose={() => setAnclaExportar(null)}>
+          <MenuItem onClick={() => { setAnclaExportar(null); accion(async () => {
+            const { exportarExcel } = await import('../datos/exportarExcel');
+            return ofrecerFichero(`NOVA-plan-financiero-${hoy()}.xlsx`, await exportarExcel(archivo));
+          }, 'Excel exportado'); }}>
+            <ListItemIcon><TableViewIcon fontSize="small" /></ListItemIcon>
+            <ListItemText primary="Excel (.xlsx)" secondary="Hojas del modelo + una mensual por escenario" />
+          </MenuItem>
+          <MenuItem onClick={() => { setAnclaExportar(null); accion(() => ofrecerFichero(`NOVA-plan-financiero-${hoy()}.html`, htmlConDatos(archivo), 'text/html'), 'App con tus datos exportada'); }}>
+            <ListItemIcon><WebIcon fontSize="small" /></ListItemIcon>
+            <ListItemText primary="App con mis datos (.html)" secondary="Un único fichero: quien lo abra ve lo mismo que tú" />
+          </MenuItem>
+          <MenuItem onClick={() => { setAnclaExportar(null); accion(() => ofrecerFichero('nova.json', serializar(archivo), 'application/json'), 'Proyecto descargado'); }}>
+            <ListItemIcon><DataObjectIcon fontSize="small" /></ListItemIcon>
+            <ListItemText primary="Proyecto (nova.json)" secondary="Para abrirlo en otra copia de la app" />
+          </MenuItem>
+        </Menu>
       </Box>
 
       <Dialog open={!!dialogo} onClose={() => setDialogo(null)} fullWidth maxWidth="xs">

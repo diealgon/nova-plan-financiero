@@ -150,3 +150,33 @@ describe('Almacén de la app', () => {
     expect(() => al.seleccionarEscenario('no-existe')).toThrow();
   });
 });
+
+import ExcelJS from 'exceljs';
+import { exportarExcel } from './exportarExcel';
+import { calcularTodo } from '../engine/modelo/indicadores';
+
+describe('Exportar a Excel', () => {
+  it('genera las hojas del original más una Mensual por variante, con valores del motor', async () => {
+    const a = parsear(JSON.stringify(inicial));
+    const blob = await exportarExcel(a);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(await blob.arrayBuffer());
+    const hojas = wb.worksheets.map((w) => w.name);
+    expect(hojas.slice(0, 5)).toEqual(['Supuestos', 'Inversion', 'Mensual', 'Anual', 'IVA']);
+    expect(hojas).toContain('Mensual · Pesimista');
+    expect(hojas.some((h) => h.startsWith('Mensual · Estrés'))).toBe(true);
+    // La caja final del Presupuesto en la hoja Mensual coincide con el motor
+    const ws = wb.getWorksheet('Mensual')!;
+    let filaCaja = 0;
+    ws.eachRow((row, n) => { if (row.getCell(1).value === 'Caja en banco (fin del periodo)') filaCaja = n; });
+    const { r } = calcularTodo(escenario(a));
+    expect(Number(ws.getRow(filaCaja).getCell(2 + r.horizonte).value)).toBeCloseTo(r.s.caja[r.horizonte], 2);
+    // Supuesto "a confirmar" con fondo amarillo
+    const sup = wb.getWorksheet('Supuestos')!;
+    let amarillo = false;
+    sup.eachRow((row) => {
+      if (String(row.getCell(2).value).startsWith('Tipo de interés')) amarillo = (row.getCell(3).fill as ExcelJS.FillPattern)?.fgColor?.argb === 'FFFFFF00';
+    });
+    expect(amarillo).toBe(true);
+  });
+});

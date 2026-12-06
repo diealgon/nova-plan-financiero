@@ -11,17 +11,8 @@ export interface Columna {
   destacada?: boolean;
 }
 
-export type Nivel = 'seccion' | 'normal' | 'subtotal' | 'total' | 'nota';
-
-export interface FilaTabla {
-  titulo: string;
-  ayuda?: string;
-  nivel?: Nivel;
-  valor?: (meses: number[]) => number | null;
-  formato?: (v: number) => string;
-  /** Oculta la fila si vale 0 en todas las columnas. */
-  ocultarSiCero?: boolean;
-}
+import type { FilaTabla } from '../engine/informes/filas';
+export type { FilaTabla } from '../engine/informes/filas';
 
 export function TablaFinanciera({ columnas, filas, minAncho = 900 }: { columnas: Columna[]; filas: FilaTabla[]; minAncho?: number }) {
   const celda = {
