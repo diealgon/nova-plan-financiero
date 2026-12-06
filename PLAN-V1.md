@@ -1,6 +1,7 @@
 # NOVA Fitness · Plan financiero — Plan de implementación v1
 
-> **Estado: PROPUESTA, pendiente de aprobación.** No se escribe código hasta que digas "adelante".
+> **Estado:** aprobado el 6/12/2026. ✅ Fase 1 (paridad con el Excel) · ✅ Fase 2 (motor ampliado + indicadores; ver [FASE2-DIFERENCIAS.md](FASE2-DIFERENCIAS.md)) · ⏳ Fase 3.
+> Decisiones: informe PDF → v2; repositorio git local creado.
 > La especificación está en [PREGUNTAS.md](PREGUNTAS.md) (Parte 1).
 
 ## Alcance de la v1
