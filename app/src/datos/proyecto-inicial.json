@@ -1,0 +1,689 @@
+{
+ "formato": "nova-plan-financiero",
+ "version": 1,
+ "meta": {
+  "nombre": "NOVA Fitness · Plan financiero",
+  "creado": "2026-12-06T16:53:52.578Z",
+  "modificado": "2026-12-06T16:53:52.578Z",
+  "origenExcel": "Modelo-financiero_escenario-base.xlsx"
+ },
+ "presupuesto": {
+  "supuestos": {
+   "iva": 0.21,
+   "impSociedades": 0.15,
+   "ivaInversionCompensar": 1,
+   "mesCobroDevolucionIva": 6,
+   "pctDevolucionAAmortizar": 0.8,
+   "aforoFranja": 20,
+   "franjasLaborable": 16,
+   "franjasFinde": 16,
+   "franjasPuntaLaborable": 5,
+   "visitasSocioSemana": 3,
+   "pctVisitasPunta": 0.5,
+   "plazasFundador": 35,
+   "cuotaFundador": 39.99,
+   "mesesPrecioFundador": 12,
+   "cuotaEstandar": 44.99,
+   "matricula": 25,
+   "umbralMatricula": 75,
+   "descuentoBonos": 0.03,
+   "bajasFundadores": 0.01,
+   "bajasEstandar": 0.04,
+   "factorAltas": 1,
+   "mesLanzamientoServicios": 4,
+   "pctPremium": 0.1,
+   "precioPremium": 14.99,
+   "entrenadoresColaboradores": 2,
+   "cuotaEntrenadorColaborador": 150,
+   "mesContratacionEntrenador": 99,
+   "salarioEntrenador": 1100,
+   "seguridadSocial": 0.32,
+   "horasEntrenador": 22.5,
+   "clasesFuncionalDia": 3,
+   "diasFuncional": 5,
+   "plazasClaseFuncional": 7,
+   "clasesUsuarioSemana": 2,
+   "ocupacionFuncional": 0.6,
+   "ocupacionPT": 0.5,
+   "precioSesionPT": 25,
+   "cuotaFuncional": 60,
+   "mesesAlquilerGratis": 30,
+   "alquilerTramo1": 650,
+   "alquilerTramo2": 750,
+   "luzAgua": 250,
+   "limpieza": 250,
+   "seguros": 100,
+   "gestoria": 200,
+   "marketing": 0,
+   "mantenimiento": 0,
+   "internet": 25,
+   "licenciasMusica": 0,
+   "consumibles": 60,
+   "software": 0,
+   "comisionCobroPct": 0,
+   "comisionCobroFija": 0,
+   "comisionesCobroMes": 60,
+   "invObra": 58700,
+   "invMaquinaria": 35640,
+   "invClimatizacion": 0,
+   "invDomotica": 0,
+   "invProyecto": 4600,
+   "invMobiliario": 600,
+   "invMarketingPreapertura": 500,
+   "invConstitucion": 0,
+   "fianza": 0,
+   "colchonTesoreria": 0,
+   "amortObra": 10,
+   "amortMaquinaria": 8,
+   "amortResto": 8,
+   "fondosPropios": 13000,
+   "prestamo": 95000,
+   "tipoInteres": 0.0445,
+   "plazoMeses": 120,
+   "carenciaMeses": 24,
+   "comisionApertura": 0.005,
+   "comisionEstudioSgr": 0.005,
+   "comisionAvalSgr": 0.0125,
+   "participacionesSgr": 0.02,
+   "financiacionProveedor": 0,
+   "tipoProveedor": 0,
+   "cuotaProveedor": 0,
+   "adelantoImporte": 6000,
+   "adelantoPrimerMes": 6,
+   "cajaMinima": 5000,
+   "aperturaAnio": 2027,
+   "aperturaMes": 3,
+   "horizonteMeses": 120,
+   "capacidadMaximaManual": null,
+   "confortPunta": 0.75,
+   "inicioFrenoAltas": 0.9,
+   "churnExtraPor10Exceso": 0.01,
+   "migracionUmbralSocios": 150,
+   "migracionMesFijo": null,
+   "migracionRitmo": 0.1,
+   "bajasVeteranos": 0.02,
+   "estacionalidadAltas": [
+    1.6,
+    1.1,
+    1,
+    1.1,
+    1.2,
+    0.9,
+    0.5,
+    0.4,
+    1.6,
+    1.2,
+    0.8,
+    0.6
+   ],
+   "estacionalidadBajas": [
+    0.8,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    1.2,
+    1.5,
+    1.6,
+    1,
+    0.8,
+    0.8,
+    0.7
+   ],
+   "ipcPrecios": 0.02,
+   "escalonMinimoSubida": 1,
+   "mesRevisionPrecios": 3,
+   "congelarPrecios": false,
+   "moduloEntrenador": false,
+   "pctPremiumHaceFuncional": 0.5,
+   "ipcGastos": 0.025,
+   "alquilerTramo1HastaMes": 36,
+   "alquilerBaseSinIva": true,
+   "retencionAlquiler": 0.19,
+   "isTipoReducido": 0.15,
+   "isTipoGeneral": 0.25,
+   "isMesPago": 7,
+   "isDiaPago": 25,
+   "pagoFraccionadoPct": 0.18,
+   "pagoFraccionadoMeses": [
+    4,
+    10,
+    12
+   ],
+   "otrasFinanciaciones": [],
+   "techoDeuda": 95000,
+   "covenantDscr": 1.2,
+   "expansion": {
+    "deudaMaxima": 0,
+    "prestamoNecesario": 95000,
+    "dscrMinimo": 1.5,
+    "deudaNetaEbitdaMax": 3,
+    "fondosPropiosNecesarios": 13000,
+    "mesesColchon": 3,
+    "mesesPositivos": 12,
+    "toleranciaSocios": 0.05
+   }
+  },
+  "reglas": {
+   "estacionalidad": true,
+   "confort": true,
+   "migracionFundadores": true,
+   "matriculaPorNumeroAlta": true,
+   "preciosIpc": true,
+   "gastosIpc": true,
+   "alquilerConIvaYRetencion": true,
+   "ivaTrimestral": true,
+   "isCorregido": true,
+   "pagosFraccionados": true,
+   "preaperturaAGasto": true,
+   "funcionalSoloExternos": true
+  },
+  "plan": {
+   "altas": [
+    0,
+    35,
+    10,
+    9,
+    8,
+    8,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "congelado": false
+ },
+ "variantes": [
+  {
+   "id": "pesimista",
+   "nombre": "Pesimista",
+   "descripcion": "Un 30 % menos de altas",
+   "supuestos": {
+    "factorAltas": 0.7
+   }
+  },
+  {
+   "id": "estres-euribor",
+   "nombre": "Estrés Euríbor 5,5 %",
+   "descripcion": "Tipo del 5,5 % y aval al 2 %",
+   "supuestos": {
+    "tipoInteres": 0.055,
+    "comisionAvalSgr": 0.02
+   }
+  }
+ ],
+ "metaSupuestos": {
+  "iva": {
+   "nota": "Tipo general. Los gimnasios tributan al 21 %.",
+   "estado": "confirmado"
+  },
+  "impSociedades": {
+   "nota": "15 % el primer periodo con base positiva y el siguiente (art. 29.1 LIS). Confirmado por la gestoría.",
+   "estado": "confirmado"
+  },
+  "ivaInversionCompensar": {
+   "nota": "Recomendación de la gestoría: 303 trimestral sin REDEME y dejar el IVA de la inversión a compensar.",
+   "estado": "confirmado"
+  },
+  "mesCobroDevolucionIva": {
+   "nota": "Hacienda tiene hasta 6 meses para devolver el IVA pedido en el 303 del 4.º trimestre: se prevé cobrarlo en el mes 6 de actividad.",
+   "estado": "a-confirmar"
+  },
+  "pctDevolucionAAmortizar": {
+   "nota": "Estrategia de Víctor: amortizar con el 80 % de la devolución en el mes en que se cobra (solo si se pide la devolución).",
+   "estado": "confirmado"
+  },
+  "aforoFranja": {
+   "nota": "Dato de Víctor: hasta 20 usuarios por franja (la normativa permite 1 persona cada 5 m²).",
+   "estado": "confirmado"
+  },
+  "franjasLaborable": {
+   "nota": "Dato de Víctor: lunes a domingo de 7:00 a 23:00, franjas de 1 h = 16 franjas.",
+   "estado": "confirmado"
+  },
+  "franjasFinde": {
+   "nota": "Dato de Víctor: mismo horario que entre semana (7:00–23:00).",
+   "estado": "confirmado"
+  },
+  "franjasPuntaLaborable": {
+   "nota": "Supuesto: 7:00–8:00 y 18:00–22:00 concentran la demanda.",
+   "estado": "a-confirmar"
+  },
+  "visitasSocioSemana": {
+   "nota": "Supuesto de sector para centros con reserva previa.",
+   "estado": "a-confirmar"
+  },
+  "pctVisitasPunta": {
+   "nota": "Supuesto: la mitad de las visitas cae en hora punta.",
+   "estado": "a-confirmar"
+  },
+  "plazasFundador": {
+   "nota": "Plan de Víctor: 35 socios fundadores captados con la campaña de preventa durante los 3 meses de obra.",
+   "estado": "confirmado"
+  },
+  "cuotaFundador": {
+   "nota": "Dato de Víctor: 39,99 € IVA incluido, solo durante el primer año; después pagan la cuota general.",
+   "estado": "confirmado"
+  },
+  "mesesPrecioFundador": {
+   "nota": "Dato de Víctor: el precio de fundador dura el primer año entero.",
+   "estado": "confirmado"
+  },
+  "cuotaEstandar": {
+   "nota": "Dato de Víctor: 44,99 € IVA incluido.",
+   "estado": "confirmado"
+  },
+  "matricula": {
+   "nota": "Dato de Víctor: 25 € a partir del socio 75.",
+   "estado": "confirmado"
+  },
+  "umbralMatricula": {
+   "nota": "Dato de Víctor.",
+   "estado": "confirmado"
+  },
+  "descuentoBonos": {
+   "nota": "Supuesto: parte de los socios paga bono con descuento. Importes de bonos por definir.",
+   "estado": "a-confirmar"
+  },
+  "bajasFundadores": {
+   "nota": "Supuesto: la cuota vitalicia fideliza mucho.",
+   "estado": "a-confirmar"
+  },
+  "bajasEstandar": {
+   "nota": "Supuesto de sector: 3–5 % mensual en gimnasios.",
+   "estado": "a-confirmar"
+  },
+  "factorAltas": {
+   "nota": "Para el escenario pesimista se usa 0,7.",
+   "estado": "a-confirmar"
+  },
+  "mesLanzamientoServicios": {
+   "nota": "Plan de Víctor: escalar enseguida con servicios añadidos a la cuota, una vez estabilizada la apertura.",
+   "estado": "a-confirmar"
+  },
+  "pctPremium": {
+   "nota": "Supuesto prudente: 1 de cada 10 socios contrata el plan premium.",
+   "estado": "a-confirmar"
+  },
+  "precioPremium": {
+   "nota": "Rutinas personalizadas, revisiones de progreso y plan nutricional desde NOVA One.",
+   "estado": "a-confirmar"
+  },
+  "entrenadoresColaboradores": {
+   "nota": "Entrenadores externos que usan la sala con sus clientes en horas valle y pagan una cuota fija.",
+   "estado": "a-confirmar"
+  },
+  "cuotaEntrenadorColaborador": {
+   "nota": "Supuesto: 150 €/mes + IVA por entrenador. Sin coste de personal para el centro.",
+   "estado": "a-confirmar"
+  },
+  "mesContratacionEntrenador": {
+   "nota": "Decisión de Víctor (10/10/2026): por ahora no habrá entrenador ni funcional ni entrenamiento personal. Si se contrata, poner el mes y se activan su coste y sus ingresos.",
+   "estado": "a-confirmar"
+  },
+  "salarioEntrenador": {
+   "nota": "Supuesto: media jornada aprox. según convenio de instalaciones deportivas. Confirmar con gestoría.",
+   "estado": "a-confirmar"
+  },
+  "seguridadSocial": {
+   "nota": "Aproximación habitual.",
+   "estado": "confirmado"
+  },
+  "horasEntrenador": {
+   "nota": "Dato de Víctor: media jornada de 20–25 h. Se toma el punto medio.",
+   "estado": "confirmado"
+  },
+  "clasesFuncionalDia": {
+   "nota": "Dato de Víctor: 3 clases al día, de 1 h, impartidas por el entrenador.",
+   "estado": "confirmado"
+  },
+  "diasFuncional": {
+   "nota": "Supuesto: de lunes a viernes, dentro de la media jornada del entrenador.",
+   "estado": "a-confirmar"
+  },
+  "plazasClaseFuncional": {
+   "nota": "Dato de Víctor: circuitos de 6–8 personas. Se toma el punto medio.",
+   "estado": "confirmado"
+  },
+  "clasesUsuarioSemana": {
+   "nota": "Dato de Víctor: la cuota de 60 €/mes da 2 clases a la semana.",
+   "estado": "confirmado"
+  },
+  "ocupacionFuncional": {
+   "nota": "Supuesto: 60 % de las plazas vendidas de media.",
+   "estado": "a-confirmar"
+  },
+  "ocupacionPT": {
+   "nota": "Supuesto: la mitad de las horas libres del entrenador se venden como sesiones.",
+   "estado": "a-confirmar"
+  },
+  "precioSesionPT": {
+   "nota": "Dato de Víctor: 25 € por sesión (IVA incluido), aparte de la cuota, cobro desde la app.",
+   "estado": "confirmado"
+  },
+  "cuotaFuncional": {
+   "nota": "Dato de Víctor: 60 €/mes (IVA incluido), aparte de la cuota del gimnasio.",
+   "estado": "confirmado"
+  },
+  "mesesAlquilerGratis": {
+   "nota": "Dato de Víctor: carencia de 30 meses, gratis (no se aplaza). Precontrato firmado.",
+   "estado": "confirmado"
+  },
+  "alquilerTramo1": {
+   "nota": "Dato de Víctor: 650 € con IVA incluido.",
+   "estado": "confirmado"
+  },
+  "alquilerTramo2": {
+   "nota": "Dato de Víctor. Se asume IVA incluido como el tramo de 650 €; confirmar.",
+   "estado": "a-confirmar"
+  },
+  "luzAgua": {
+   "nota": "Estimación: LED, recuperador de aire y ventiladores, 16 h/día. Subirá cuando se instale el aire acondicionado (hay preinstalación).",
+   "estado": "a-confirmar"
+  },
+  "limpieza": {
+   "nota": "Dato de Víctor: limpieza lunes, miércoles y viernes. Importe estimado (≈1,5 h por servicio). Víctor revisa el resto de días.",
+   "estado": "a-confirmar"
+  },
+  "seguros": {
+   "nota": "Dato de Víctor: unos 100 €/mes (RC de centro sin supervisión presencial). Sin IVA.",
+   "estado": "a-confirmar"
+  },
+  "gestoria": {
+   "nota": "Dato de Víctor (21/10/2026): 200 €/mes con IVA incluido.",
+   "estado": "a-confirmar"
+  },
+  "marketing": {
+   "nota": "Dato de Víctor: no hay gasto mensual; el marketing lo hace él y solo hay anuncios en la preapertura.",
+   "estado": "confirmado"
+  },
+  "mantenimiento": {
+   "nota": "Dato de Víctor: todo nuevo y en garantía.",
+   "estado": "confirmado"
+  },
+  "internet": {
+   "nota": "Dato de Víctor.",
+   "estado": "confirmado"
+  },
+  "licenciasMusica": {
+   "nota": "Dato de Víctor: sin coste. Si se pone música ambiente comercial hace falta licencia; usar música libre de derechos.",
+   "estado": "confirmado"
+  },
+  "consumibles": {
+   "nota": "Consumibles y varios (20 €) + alarma conectada a central (~40 €/mes, pendiente de presupuesto). IVA incluido.",
+   "estado": "a-confirmar"
+  },
+  "software": {
+   "nota": "NOVA One es software propio de la sociedad: coste 0 para el centro.",
+   "estado": "confirmado"
+  },
+  "comisionCobroPct": {
+   "nota": "Sustituida por la cantidad fija mensual de abajo (dato de Víctor).",
+   "estado": "confirmado"
+  },
+  "comisionCobroFija": {
+   "nota": "Sustituida por la cantidad fija mensual de abajo.",
+   "estado": "confirmado"
+  },
+  "comisionesCobroMes": {
+   "nota": "Dato de Víctor: 60 €/mes.",
+   "estado": "confirmado"
+  },
+  "invObra": {
+   "nota": "pladur, albañilería, fontanería, electricidad, montaje de sanitarios, materiales, ventilación, agua caliente, PCI, taquillas y tasas).",
+   "estado": "a-confirmar"
+  },
+  "invMaquinaria": {
+   "nota": "Presupuesto fitness tech con montaje",
+   "estado": "a-confirmar"
+  },
+  "invClimatizacion": {
+   "nota": "Incluida en la obra (ventilación y recuperador de calor).",
+   "estado": "confirmado"
+  },
+  "invDomotica": {
+   "nota": "Incluida en la obra (persiana existente + disparador y puerta con relé).",
+   "estado": "confirmado"
+  },
+  "invProyecto": {
+   "nota": "Arquitecto Hemisferio: 3.800 € + IVA (proyecto, dirección de obra y certificado final).",
+   "estado": "confirmado"
+  },
+  "invMobiliario": {
+   "estado": "confirmado"
+  },
+  "invMarketingPreapertura": {
+   "nota": "Plan de Víctor: campaña de preventa de socios fundadores durante los 3 meses de obra (≈400 €/mes en anuncios segmentados, lona de obra con QR, buzoneo y evento de puertas abiertas).",
+   "estado": "confirmado"
+  },
+  "invConstitucion": {
+   "nota": "Víctor no lo contempla en su presupuesto.",
+   "estado": "confirmado"
+  },
+  "fianza": {
+   "nota": "Dato de Víctor: la fianza (2 × 650 €) la paga con ahorro propio ya apartado; no entra en el presupuesto.",
+   "estado": "confirmado"
+  },
+  "colchonTesoreria": {
+   "nota": "El excedente de prestamo + capital social",
+   "estado": "confirmado"
+  },
+  "amortObra": {
+   "nota": "Coeficiente fiscal máximo 10 %.",
+   "estado": "confirmado"
+  },
+  "amortMaquinaria": {
+   "nota": "Aprox. coeficiente fiscal 12 %.",
+   "estado": "confirmado"
+  },
+  "amortResto": {
+   "nota": "Aprox.",
+   "estado": "confirmado"
+  },
+  "fondosPropios": {
+   "nota": "fondos propios máximos de 12.000–13.000 € (capital 3.000 € + aportación 10.000 €).",
+   "estado": "a-confirmar"
+  },
+  "prestamo": {
+   "nota": "Préstamo con aval 100 % de Afín SGR",
+   "estado": "a-confirmar"
+  },
+  "tipoInteres": {
+   "nota": "Oferta del banco (19/10/2026): Euríbor + 1,50 % (mínimo 1,50 %), revisión anual. Euríbor 12 meses ≈ 2,95 % (agosto de 2026) → 4,45 %. Escenario de estrés: 5,50 %.",
+   "estado": "a-confirmar"
+  },
+  "plazoMeses": {
+   "nota": "Dato de Víctor: 10 años (2 de carencia + 8 de amortización).",
+   "estado": "confirmado"
+  },
+  "carenciaMeses": {
+   "nota": "Dato de Víctor: 2 años de carencia (el banco admite hasta 24 meses justificados).",
+   "estado": "confirmado"
+  },
+  "comisionApertura": {
+   "nota": "Oferta del banco: 0,50 %. Sin comisión de estudio ni de amortización anticipada (0 %).",
+   "estado": "confirmado"
+  },
+  "comisionEstudioSgr": {
+   "nota": "Oferta de Afín SGR: 0,50 %.",
+   "estado": "confirmado"
+  },
+  "comisionAvalSgr": {
+   "nota": "Oferta de Afín SGR: del 0,80 % al 2 % anual según rating, plazo y destino. Se toma el punto medio (2 % en estrés). Confirmar el porcentaje y si se calcula sobre el saldo vivo.",
+   "estado": "a-confirmar"
+  },
+  "participacionesSgr": {
+   "nota": "Oferta de Afín SGR: del 1 % al 4 % del préstamo. Se pagan al firmar y se recuperan al cancelar el préstamo: no son gasto. Confirmar porcentaje.",
+   "estado": "a-confirmar"
+  },
+  "financiacionProveedor": {
+   "nota": "?",
+   "estado": "confirmado"
+  },
+  "tipoProveedor": {
+   "nota": "Dato de Víctor: sin intereses (12 meses)",
+   "estado": "confirmado"
+  },
+  "cuotaProveedor": {
+   "estado": "confirmado"
+  },
+  "adelantoImporte": {
+   "nota": "Estrategia de Víctor: 6.000 € cada 6 meses, reduciendo la cuota (no el plazo).",
+   "estado": "confirmado"
+  },
+  "adelantoPrimerMes": {
+   "nota": "Con 6 se amortiza en los meses 6, 12, 18…; con 12 se empieza en el mes 12 para guardar colchón.",
+   "estado": "a-confirmar"
+  },
+  "cajaMinima": {
+   "nota": "Si la caja quedaría por debajo de este mínimo, se amortiza menos.",
+   "estado": "a-confirmar"
+  }
+ },
+ "umbrales": {
+  "dscr": [
+   1.5,
+   1.2
+  ],
+  "deudaNetaEbitda": [
+   3,
+   4
+  ],
+  "runway": [
+   6,
+   3
+  ],
+  "ocupacionPunta": [
+   0.6,
+   0.75,
+   0.85
+  ],
+  "ocupacionPuntaBaja": 0.3,
+  "cumplimiento": [
+   1,
+   0.9
+  ],
+  "margenEbitda": [
+   0.3,
+   0.15
+  ],
+  "gastoVsPresupuesto": [
+   1,
+   1.1
+  ]
+ },
+ "historial": [],
+ "reales": {}
+}

@@ -1,7 +1,7 @@
 # NOVA Fitness · Plan financiero — Plan de implementación v1
 
-> **Estado:** aprobado el 6/12/2026. ✅ Fase 1 (paridad con el Excel) · ✅ Fase 2 (motor ampliado + indicadores; ver [FASE2-DIFERENCIAS.md](FASE2-DIFERENCIAS.md)) · ⏳ Fase 3.
-> Decisiones: informe PDF → v2; repositorio git local creado.
+> **Estado:** aprobado el 6/12/2026. ✅ Fase 1 (paridad con el Excel) · ✅ Fase 2 (motor ampliado + indicadores; ver [FASE2-DIFERENCIAS.md](FASE2-DIFERENCIAS.md)) · ✅ Fase 3 (datos; ver [docs/nova-json.md](docs/nova-json.md)) · ⏳ Fase 4.
+> Decisiones: informe PDF → v2; repositorio privado en GitHub (diealgon/nova-plan-financiero).
 > La especificación está en [PREGUNTAS.md](PREGUNTAS.md) (Parte 1).
 
 ## Alcance de la v1
